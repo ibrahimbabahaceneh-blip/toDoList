@@ -1,0 +1,325 @@
+:root{
+    --Primary-text : #1F2937;
+    --secondary-text : #6B7280;
+    --accent-blue : #2563eb;
+}
+*{
+    box-sizing: border-box;
+    color: #1f2937;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    height: 100dvh;
+    background-color: #F9FAFB;
+    position: relative;
+}
+header{
+    text-align:center;
+    padding-block: 20px;
+    border: 2px solid black;
+    border-radius: 20px;
+    margin-block: 10px;
+    display: grid;
+    grid-template-columns:  1fr 30px;
+}
+#titre{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    font-size: 9vw;
+    margin: 0;
+    color: var(--Primary-text);
+}
+#menuButton{
+    margin: 5px; 
+    border: 1px solid black;;
+    border-radius: 15%;
+    aspect-ratio: 1;
+    position: relative;
+}
+#menu{
+    position: absolute;
+    display: none;
+    right: 100%;
+    border: 2px solid black;
+    background-color: rgb(187, 187, 187);
+    width: 100px;
+    height: fit-content;
+    padding: 0;
+    cursor: pointer;
+    transition: visibility 2s;
+}
+.menuElement{
+    width: 100%;
+    height: 30px;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+    background-color: rgb(150, 150, 150);
+}
+#fillUpContainer{
+    z-index: 10;
+    width: 70vw;
+    padding-bottom: 30px;
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+    border: 1px solid black;
+    border-radius: 15px;
+    backdrop-filter: blur(7px);
+    display: none;
+    flex-direction: column;
+}
+#task-name-box{
+    border: none;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+#pencil-1{
+    opacity: 1;
+    transition: opacity .2s;
+}
+#task-name-input{
+    border: none;
+    background-color: transparent;
+    padding: 2px 4px;
+    width: 100%;
+    text-align: center;
+    font-weight: 800;
+    height: 20px;
+    font-size: 18px;
+}
+#task-name{
+    position: relative;
+    width: 60%;
+}
+#underline{
+    display: block;
+    position: absolute;
+    transform: scaleX(0);
+    height: 2px;
+    width: 100%;
+    background-color: black;
+    transition: transform 1s;
+}
+#task-name-input:focus{
+    outline: none;
+}
+#task-name-input:focus + #underline{
+    transform: scaleX(1);
+}
+.pencils{
+    width: 20px;
+    aspect-ratio: 1;
+}
+#real-task-box{
+    position: relative;
+    border: none;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+#pencil-2{
+    position: absolute;
+    right: 0;
+}
+#real-task{
+    height: 60px;
+    font-size: 13px;
+    width: 80%;
+    font-weight: 600;
+    padding: 5px;
+    padding-top: 10px;
+    border-radius: 5px;
+    transition: border-color .2s;
+}
+#details-sign{
+    margin: 0;
+    position: absolute;
+    top: 0;
+    left: 35px;
+    transform: translateY(-50%);
+    background-color: white;
+    padding-inline: 4px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 550;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: color .2s;
+}
+.task-title{
+    margin: 10px 0px 10px 23px;
+    font-size: 14px;
+}
+.radios{
+    display: none;
+}
+.Color-radio{
+    margin-left: 25px;
+}
+.radio-btn{
+    display: inline-block;
+    width: 20px;
+    aspect-ratio: 1;
+    border: 2px solid;
+    border-radius: 50%;
+    transition: transform .2s;
+}
+#bg-color-1{
+    transform: scale(1.15);
+    background-color: #ffff;
+}
+#bg-color-2{
+    background-color: tomato;
+}
+#bg-color-3{
+    background-color: cyan;
+}
+#bg-color-4{
+    background-color: gold;
+}
+#font-color-1{
+    background-color: #000;
+    background-clip: content-box;
+    padding: 1px;
+    transform: scale(1.15);
+}
+#font-color-2{
+    background-color: red;
+}
+#font-color-3{
+    background-color: green;
+}
+#font-color-4{
+    background-color: blue;
+}
+#create-box{
+    border: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+#create-btn{
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #34d346;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 15px;
+    box-shadow: #00000081 2px 2px 3px;
+    transition: transform .3s;
+}
+#create-btn:active{
+    transform: scale(1.05);
+}
+main{
+    border: 2px solid black;
+    border-radius: 20px;
+    height: 100%;
+    background-color: #f9fafb;
+}
+#panel{
+    border: 2px solid black;
+    margin: 10px;
+    border-radius: 23px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: 10px;
+}
+#panel label{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: var(--accent-blue);
+}
+#show{
+    border: 2px solid black;
+    color: var(--accent-blue);
+    border-radius: 50%;
+    width: 40px;
+    aspect-ratio: 1/1;
+    margin: 3px;
+    font-size: 1.7em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.taskBox{
+    position: relative;
+    min-height: 50px;
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 10px;
+    text-align: right;
+    padding-inline: 5px;
+    display: grid;
+    grid-template-columns: 1fr 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    align-items: center;
+    justify-items: start;
+} 
+
+.check-Svg{
+    transform: scale(0);
+    transition: transform .4s;
+}
+.checkButton{
+    border: 2px solid;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    margin: 5px;
+    justify-self: center;
+    width: 60%;
+    background-color: white;
+    transition: background-color 200ms, transform 200ms, border 200ms;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.task{ 
+    margin: 0;
+    margin-inline: 15px;
+    margin-left: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 5vw;
+    width: 90%;
+    height: 100%;
+    text-align: left;
+    align-content: center;
+    color: var(--secondary-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.task-Label{
+    margin: 0;
+    padding: 0;
+    padding-inline: 3px;
+    position: absolute;
+    top: -20%;
+    left: 15px;
+    font-size: 4.4vw;
+    border: none;
+    background-color: white;
+    border-radius: 7px;
+}
+.task-setting{
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    padding: 3px;
+    border: 2px solid black;
+    border-radius: 8px;
+    gap: 3px;
+    left: 0;
+    top: 0;
+    background-color: white;
+}
+.task-setting button{
+    border: none;
+}
